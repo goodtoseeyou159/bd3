@@ -1,0 +1,1194 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="theme-color" content="#000000">
+<title>For Someone Special ❤️</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+background:black;
+color:white;
+overflow-x:hidden;
+overflow-y:auto;
+}
+
+video.bg-video{
+position:fixed;
+top:0;
+left:0;
+width:100%;
+height:100%;
+object-fit:cover;
+opacity:0.22;
+z-index:-2;
+}
+
+.overlay{
+position:fixed;
+inset:0;
+background:linear-gradient(to bottom,rgba(0,0,0,0.2),rgba(0,0,0,0.8));
+z-index:-1;
+}
+
+.slide{
+position:absolute;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+padding:20px;
+text-align:center;
+opacity:0;
+pointer-events:none;
+transition:1s ease;
+overflow-y:auto;
+overflow-x:hidden;
+}
+
+.slide.active{
+opacity:1;
+pointer-events:auto;
+}
+
+.character{
+width:230px;
+height:230px;
+border-radius:50%;
+object-fit:cover;
+box-shadow:0 0 60px rgba(255,255,255,0.3);
+animation:float 4s ease-in-out infinite;
+margin-bottom:25px;
+border:4px solid rgba(255,255,255,0.2);
+}
+
+@keyframes float{
+0%{transform:translateY(0px);}
+50%{transform:translateY(-12px);}
+100%{transform:translateY(0px);}
+}
+
+.title{
+font-size:clamp(2rem,5vw,4rem);
+font-weight:700;
+margin-bottom:15px;
+text-shadow:0 0 20px rgba(255,255,255,0.3);
+}
+
+.message{
+max-width:850px;
+font-size:clamp(1rem,2.5vw,1.35rem);
+line-height:1.8;
+color:#f2f2f2;
+margin-bottom:30px;
+}
+
+.next-btn{
+padding:14px 30px;
+border:none;
+border-radius:50px;
+font-size:1rem;
+background:white;
+color:black;
+font-weight:600;
+cursor:pointer;
+transition:0.4s;
+}
+
+.next-btn:hover{
+transform:scale(1.08);
+}
+
+.gallery{
+display:flex;
+gap:20px;
+flex-wrap:wrap;
+justify-content:center;
+margin-top:20px;
+}
+
+.photo-card{
+width:240px;
+height:320px;
+border-radius:25px;
+overflow:hidden;
+position:relative;
+background:#111;
+box-shadow:0 10px 40px rgba(255,255,255,0.15);
+transform:rotate(-2deg);
+transition:0.5s;
+}
+
+.photo-card:nth-child(2){
+transform:rotate(3deg);
+}
+
+.photo-card:nth-child(3){
+transform:rotate(-4deg);
+}
+
+.photo-card:hover{
+transform:scale(1.05);
+}
+
+.photo-card img{
+width:100%;
+height:100%;
+object-fit:cover;
+}
+
+.final-heart{
+font-size:8rem;
+animation:pulse 1.5s infinite;
+}
+
+@keyframes pulse{
+0%{transform:scale(1);}
+50%{transform:scale(1.15);}
+100%{transform:scale(1);}
+}
+
+.stars{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.star{
+position:absolute;
+width:4px;
+height:4px;
+background:white;
+border-radius:50%;
+animation:twinkle 4s infinite;
+opacity:0.5;
+}
+
+@keyframes twinkle{
+0%{opacity:0.2;transform:scale(1);}
+50%{opacity:1;transform:scale(1.8);}
+100%{opacity:0.2;transform:scale(1);}
+}
+
+.hearts{
+position:fixed;
+width:100%;
+height:100%;
+pointer-events:none;
+overflow:hidden;
+}
+
+.heart{
+position:absolute;
+color:#ff5ca8;
+animation:floatUp linear forwards;
+font-size:20px;
+}
+
+@keyframes floatUp{
+0%{
+transform:translateY(0) scale(1);
+opacity:1;
+}
+100%{
+transform:translateY(-100vh) scale(1.8);
+opacity:0;
+}
+}
+
+.tap-screen{
+position:fixed;
+inset:0;
+display:flex;
+justify-content:center;
+align-items:center;
+background:black;
+z-index:999;
+flex-direction:column;
+text-align:center;
+cursor:pointer;
+}
+
+.tap-screen h1{
+font-size:clamp(2rem,5vw,4rem);
+margin-bottom:20px;
+}
+
+.tap-screen p{
+font-size:1.1rem;
+opacity:0.8;
+}
+
+.blur-bg{
+position:absolute;
+inset:0;
+background:rgba(255,255,255,0.04);
+backdrop-filter:blur(10px);
+border-radius:30px;
+z-index:-1;
+}
+
+@media(max-width:768px){
+
+.photo-card{
+width:180px;
+height:250px;
+}
+
+.character{
+width:180px;
+height:180px;
+}
+
+.message{
+font-size:1rem;
+line-height:1.7;
+}
+
+.intro-img{
+width:220px;
+height:220px;
+object-fit:cover;
+border-radius:30px;
+margin-bottom:25px;
+box-shadow:0 0 40px rgba(255,255,255,0.3);
+animation:float 4s ease-in-out infinite;
+}
+
+}
+
+/* VIDEO GALLERY */
+.video-gallery{
+display:flex;
+justify-content:center;
+align-items:center;
+gap:20px;
+flex-wrap:wrap;
+margin-top:25px;
+width:100%;
+}
+
+/* VIDEO STYLE */
+.memory-video{
+width:300px;
+height:540px;
+object-fit:cover;
+border-radius:24px;
+background:black;
+box-shadow:0 15px 45px rgba(255,255,255,0.18);
+border:2px solid rgba(255,255,255,0.12);
+transition:0.4s ease;
+}
+
+.memory-video:hover{
+transform:scale(1.03);
+}
+
+/* MOBILE VIDEO FIX */
+@media(max-width:768px){
+
+.video-gallery{
+flex-direction:column;
+gap:18px;
+}
+
+.memory-video{
+width:92%;
+height:auto;
+aspect-ratio:9/16;
+}
+
+/* =========================
+FULL RESPONSIVE DESIGN
+========================= */
+
+img{
+max-width:100%;
+display:block;
+}
+
+/* intro image */
+.intro-img{
+width:260px;
+max-width:80vw;
+height:auto;
+}
+
+/* final surprise image */
+.surprise-img{
+width:280px;
+max-width:85vw;
+margin:20px auto;
+border-radius:25px;
+box-shadow:0 10px 40px rgba(255,255,255,0.2);
+}
+
+/* better gallery responsiveness */
+.gallery{
+width:100%;
+padding-bottom:10px;
+}
+
+/* tablet */
+@media(max-width:1024px){
+
+.photo-card{
+width:200px;
+height:280px;
+}
+
+.memory-video{
+width:260px;
+height:470px;
+}
+
+}
+
+/* mobile phones */
+@media(max-width:768px){
+
+.slide{
+padding:25px 15px 60px;
+justify-content:flex-start;
+}
+
+.title{
+margin-top:20px;
+font-size:2rem;
+}
+
+.message{
+font-size:0.95rem;
+line-height:1.7;
+max-width:95%;
+}
+
+.character{
+width:160px;
+height:160px;
+}
+
+.photo-card{
+width:140px;
+height:200px;
+}
+
+.gallery{
+gap:12px;
+}
+
+.next-btn{
+padding:12px 24px;
+font-size:0.95rem;
+margin-top:20px;
+}
+
+.final-heart{
+font-size:5rem;
+}
+
+.memory-video{
+width:92%;
+height:auto;
+aspect-ratio:9/16;
+}
+
+}
+
+/* very small phones */
+@media(max-width:480px){
+
+.title{
+font-size:1.7rem;
+}
+
+.message{
+font-size:0.9rem;
+}
+
+.photo-card{
+width:120px;
+height:170px;
+}
+
+.character{
+width:140px;
+height:140px;
+}
+
+.intro-img{
+width:180px;
+}
+
+.final-heart{
+font-size:4rem;
+}
+
+}
+
+/* =========================
+4 VIDEO GRID
+========================= */
+
+.four-video-gallery{
+display:grid;
+grid-template-columns:repeat(2,1fr);
+gap:20px;
+width:100%;
+max-width:900px;
+margin-top:25px;
+justify-items:center;
+}
+
+/* desktop size */
+.four-video-gallery .memory-video{
+width:100%;
+max-width:280px;
+height:500px;
+object-fit:cover;
+}
+
+/* tablet */
+@media(max-width:900px){
+
+.four-video-gallery{
+gap:16px;
+}
+
+.four-video-gallery .memory-video{
+max-width:240px;
+height:430px;
+}
+
+}
+
+/* mobile */
+@media(max-width:768px){
+
+.four-video-gallery{
+grid-template-columns:1fr;
+gap:18px;
+}
+
+.four-video-gallery .memory-video{
+width:92%;
+max-width:350px;
+height:auto;
+aspect-ratio:9/16;
+}
+
+}
+
+/* =========================
+VOICE MESSAGE SLIDE
+========================= */
+
+.voice-gif{
+width:260px;
+max-width:80vw;
+border-radius:25px;
+margin:20px 0;
+box-shadow:0 10px 40px rgba(255,255,255,0.2);
+}
+
+.audio-gallery{
+display:flex;
+flex-direction:column;
+gap:18px;
+width:100%;
+max-width:500px;
+margin-top:20px;
+}
+
+.audio-card{
+background:rgba(255,255,255,0.08);
+padding:18px;
+border-radius:20px;
+backdrop-filter:blur(8px);
+box-shadow:0 8px 25px rgba(255,255,255,0.08);
+}
+
+.audio-card p{
+margin-bottom:10px;
+font-size:1rem;
+font-weight:600;
+}
+
+.voice-audio{
+width:100%;
+}
+
+/* mobile */
+@media(max-width:768px){
+
+.voice-gif{
+width:200px;
+}
+
+.audio-card{
+padding:14px;
+}
+
+}
+
+}
+</style>
+</head>
+<body>
+
+<div class="tap-screen" id="tapScreen">
+
+<img src="char/blush.png" class="intro-img">
+
+<h1>Touch the Screen ❤️</h1>
+<p>A little surprise made with love...</p>
+
+</div>
+
+<video autoplay muted loop class="bg-video">
+<source src="https://cdn.coverr.co/videos/coverr-clouds-and-sunset-1564847235500?download=1080p" type="video/mp4">
+</video>
+
+<div class="overlay"></div>
+<div class="stars" id="stars"></div>
+<div class="hearts" id="hearts"></div>
+
+<audio id="music" loop>
+<source src="audio/perfect.mp3" type="audio/mpeg">
+</audio>
+
+<!-- Slide 1 -->
+<section class="slide active">
+<div class="blur-bg"></div>
+<img src="images/g3.jpeg" class="character">
+<h1 class="title">Hey Beautiful ❤️</h1>
+<p class="message">
+I honestly don’t think words are enough to explain how special you are.
+But if I had to try…
+You’re the kind of person who makes ordinary moments feel magical.
+</p>
+<button class="next-btn">Next</button>
+</section>
+
+<!-- Slide 2 -->
+<section class="slide">
+<div class="blur-bg"></div>
+<h1 class="title">You Deserve The World ✨</h1>
+<p class="message">
+I hope your future is filled with peace, success, happiness, soft mornings,
+late night laughter, and dreams that finally come true.
+
+May life always be gentle with your heart.
+And whenever it isn’t…
+I hope you always remember how strong and beautiful you truly are.
+</p>
+<button class="next-btn">Next</button>
+</section>
+
+<!-- Slide 3 -->
+<section class="slide">
+<div class="blur-bg"></div>
+<h1 class="title"> Memories you shared 🥰📸</h1>
+<div class="gallery">
+<div class="photo-card">
+<img src="images/s1.jpg">
+</div>
+<div class="photo-card">
+<img src="images/s3.jpg">
+</div>
+<div class="photo-card">
+<img src="images/s2.jpg">
+</div>
+</div>
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">More Memories ❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/k4.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/k7.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/k6.jpg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">More Memories ❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/k3.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/k5.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/k8.jpg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">More Memories ❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/k1.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/k2.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/f0.jpg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">More Memories ❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/f1.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/f2.jpg">
+</div>
+
+<div class="photo-card">
+<img src="images/f4.jpg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">Your cute little sticker versions 😁❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/c1.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/c2.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/c3.jpeg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">Your cute little sticker versions 😁❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/g3.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/c4.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/g4.jpeg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+<!--next slide-->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">You according to AI 😁❤️</h1>
+
+<div class="gallery">
+
+<div class="photo-card">
+<img src="images/g1.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/g5.jpeg">
+</div>
+
+<div class="photo-card">
+<img src="images/g2.jpeg">
+</div>
+
+</div>
+
+<button class="next-btn" style="margin-top:40px;">Next</button>
+</section>
+
+
+
+<!-- Slide 4 -->
+<section class="slide">
+<div class="blur-bg"></div>
+<h1 class="title">One More Thing...</h1>
+<p class="message">
+Thank you for existing.
+
+Thank you for your smile.
+Thank you for your kindness.
+Thank you for becoming such a beautiful part of my life.
+
+No matter where life takes us,
+I genuinely wish for your happiness,
+your success,
+and a future filled with love.
+
+And secretly...
+I hope I get to be part of it too. ❤️
+</p>
+<button class="next-btn">Final Surprise</button>
+</section>
+
+<!-- Triple Video Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">My favourites 💗😁 🎥</h1>
+
+<div class="video-gallery">
+
+<video class="memory-video" controls>
+<source src="videos/ajkalteremerekisse.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/apkakehna.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/malaiherihajura.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<p class="message">
+Every second with you feels special somehow ❤️
+</p>
+
+<button class="next-btn">Next</button>
+</section>
+<!-- Triple Video Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">My favourites 💗😁 🎥</h1>
+
+<div class="video-gallery">
+
+<video class="memory-video" controls>
+<source src="videos/dekhdekh.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/taalmaimaxi.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/gorigori.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<p class="message">
+I could replay these memories forever.
+</p>
+
+<button class="next-btn">Next</button>
+</section>
+
+<!-- 4 Video Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">My Favourite Moments 🎥❤️</h1>
+
+<div class="four-video-gallery">
+
+<video class="memory-video" controls>
+<source src="videos/1.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/3.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/2.mp4" type="video/mp4">
+</video>
+
+<video class="memory-video" controls>
+<source src="videos/4.mp4" type="video/mp4">
+</video>
+
+</div>
+
+<p class="message">
+Some memories deserve to be replayed forever 💗
+</p>
+
+<button class="next-btn">Next</button>
+</section>
+
+<!-- Voice Messages Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">Your Voice = My Favorite Sound 🎧❤️</h1>
+
+<img 
+src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+class="voice-gif"
+>
+
+<p class="message">
+I could listen to your voice forever 🥺💗
+</p>
+
+<div class="audio-gallery">
+
+<div class="audio-card">
+<p>🌸 Voice Message 1</p>
+<audio controls class="voice-audio">
+<source src="videos/a1.mp4" type="audio/mp4">
+</audio>
+</div>
+
+<div class="audio-card">
+<p>💖 Voice Message 2</p>
+<audio controls class="voice-audio">
+<source src="videos/a2.mp4" type="audio/mp4">
+</audio>
+</div>
+
+<div class="audio-card">
+<p>✨ Voice Message 3</p>
+<audio controls class="voice-audio">
+<source src="videos/a3.mp4" type="audio/mp4">
+</audio>
+</div>
+
+</div>
+<p class="message">
+Thank You for letting me hear your sweet voice 🥰💗
+</p>
+<button class="next-btn">Next</button>
+</section>
+
+<!-- Voice Messages Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">Your Voice = My Favorite Sound 🎧❤️</h1>
+
+<img 
+src="https://media.giphy.com/media/MDJ9IbxxvDUQM/giphy.gif" 
+class="voice-gif"
+>
+
+<p class="message">
+I could listen to your voice forever 🥺💗
+</p>
+
+<div class="audio-gallery">
+
+<div class="audio-card">
+<p>🌸 Voice Message 1</p>
+<audio controls class="voice-audio">
+<source src="videos/a4.mp4" type="audio/mp4">
+</audio>
+</div>
+
+<div class="audio-card">
+<p>💖 Voice Message 2</p>
+<audio controls class="voice-audio">
+<source src="videos/a5.mp4" type="audio/mp4">
+</audio>
+</div>
+
+<div class="audio-card">
+<p>✨ Voice Message 3</p>
+<audio controls class="voice-audio">
+<source src="videos/a6.mp4" type="audio/mp4">
+</audio>
+</div>
+
+<div class="audio-card">
+<p>💕 Voice Message 4</p>
+<audio controls class="voice-audio">
+<source src="videos/a7.mp4" type="audio/mp4">
+</audio>
+</div>
+
+</div>
+<p class="message">
+Thank You for letting me hear your sweet voice 🥰💗 <br>
+I hope to hear more. Just cant resist listen to the sweetest sound of yours 😁💕
+</p>
+<button class="next-btn">Next</button>
+</section>
+
+
+<!-- Last Surprise -->
+<section class="slide">
+<div class="blur-bg"></div>
+
+<h1 class="title">Final Message 🎀</h1>
+
+<img src="char/blush1.png" class="surprise-img">
+
+<p class="message">
+If life gives me a thousand reasons to smile,
+you'll always be my favorite one ❤️
+</p>
+
+<button class="next-btn">Last Message💗</button>
+</section>
+
+<!-- Final Slide -->
+<section class="slide">
+<div class="blur-bg"></div>
+<div class="final-heart">❤️</div>
+<h1 class="title">I Love Your Existence</h1>
+<p class="message">
+Out of all the people in this world,
+I’m really grateful that it’s you.
+
+You are loved.
+You are appreciated.
+And you mean more to me than you probably know.
+</p>
+</section>
+
+<script>
+const slides=document.querySelectorAll('.slide');
+const buttons=document.querySelectorAll('.next-btn');
+let current=0;
+
+buttons.forEach(btn=>{
+btn.addEventListener('click',()=>{
+slides[current].classList.remove('active');
+current++;
+if(current<slides.length){
+slides[current].classList.add('active');
+}
+});
+});
+
+// hearts
+function createHeart(){
+const heart=document.createElement('div');
+heart.classList.add('heart');
+heart.innerHTML='❤';
+heart.style.left=Math.random()*100+'vw';
+heart.style.fontSize=Math.random()*20+15+'px';
+heart.style.animationDuration=Math.random()*3+4+'s';
+document.getElementById('hearts').appendChild(heart);
+
+setTimeout(()=>{
+heart.remove();
+},7000);
+}
+
+setInterval(createHeart,350);
+
+// stars
+for(let i=0;i<120;i++){
+const star=document.createElement('div');
+star.classList.add('star');
+star.style.left=Math.random()*100+'vw';
+star.style.top=Math.random()*100+'vh';
+star.style.animationDuration=Math.random()*4+2+'s';
+document.getElementById('stars').appendChild(star);
+}
+
+// music start
+const tapScreen=document.getElementById('tapScreen');
+const music=document.getElementById('music');
+
+tapScreen.addEventListener('click',()=>{
+music.play().catch(()=>{});
+tapScreen.style.display='none';
+
+const videos = document.querySelectorAll('.memory-video');
+
+videos.forEach(video => {
+
+video.addEventListener('play', () => {
+
+    // pause background music
+    music.pause();
+
+    // stop all other videos
+    videos.forEach(otherVideo => {
+        if(otherVideo !== video){
+            otherVideo.pause();
+            otherVideo.currentTime = 0;
+        }
+    });
+
+});
+
+video.addEventListener('pause', () => {
+
+    // check if ANY video is still playing
+    const isAnyVideoPlaying = [...videos].some(v => !v.paused);
+
+    if(!isAnyVideoPlaying){
+        music.play();
+    }
+
+});
+
+video.addEventListener('ended', () => {
+
+    // resume music after video ends
+    music.play();
+
+});
+
+});
+
+const voiceAudios = document.querySelectorAll('.voice-audio');
+
+voiceAudios.forEach(audio => {
+
+audio.addEventListener('play', () => {
+
+    // stop music
+    music.pause();
+
+    // stop videos
+    videos.forEach(video => {
+        video.pause();
+    });
+
+    // stop other audios
+    voiceAudios.forEach(otherAudio => {
+        if(otherAudio !== audio){
+            otherAudio.pause();
+            otherAudio.currentTime = 0;
+        }
+    });
+
+});
+
+audio.addEventListener('pause', () => {
+
+    const isAudioPlaying = [...voiceAudios].some(a => !a.paused);
+    const isVideoPlaying = [...videos].some(v => !v.paused);
+
+    if(!isAudioPlaying && !isVideoPlaying){
+        music.play();
+    }
+
+});
+
+audio.addEventListener('ended', () => {
+    music.play();
+});
+
+});
+
+});
+
+
+const pass = prompt("Enter our secret password ❤️");
+
+if(pass !== "happybirthdaykops"){
+document.body.innerHTML = `
+<style>
+body{
+display:flex;
+justify-content:center;
+align-items:center;
+height:100vh;
+background:black;
+color:white;
+font-family:sans-serif;
+}
+</style>
+<h1>Access Denied 💔</h1>
+`;
+}
+
+
+</script>
+
+</body>
+</html>
